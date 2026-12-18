@@ -1,20 +1,22 @@
 .LoginForm {
     display: flex;
     flex-direction: column;
-    width: 400px;
+    gap: 12px;
+    width: 500px;
+    max-width: 100%;
 }
 
 .input {
-    margin-top: 10px;
+    width: 100%;
 }
 
 .loginBtn {
-    margin-top: 15px;
+    margin-top: 8px;
     margin-left: auto;
 }
 
 @media (max-width: 700px) {
     .LoginForm {
-        width: auto;
+        width: 100%;
     }
 }

@@ -6,6 +6,8 @@ import React, {
     useRef,
     useState,
 } from 'react';
+import EyeOpenIcon from 'shared/assets/icons/eye-open.svg';
+import EyeOffIcon from 'shared/assets/icons/eye-off.svg';
 import cls from './Input.module.scss';
 
 type HTMLInputProps = Omit<
@@ -33,33 +35,23 @@ export const Input = memo((props: InputProps) => {
         ...otherProps
     } = props;
     const ref = useRef<HTMLInputElement>(null);
-    const [isFocused, setIsFocused] = useState(false);
-    const [caretPosition, setCaretPosition] = useState(0);
+    const [showPassword, setShowPassword] = useState(false);
 
-    const isCaretVisible = isFocused && !readOnly;
+    const isPassword = type === 'password';
+    const inputType = isPassword && showPassword ? 'text' : type;
 
     useEffect(() => {
         if (autofocus) {
-            setIsFocused(true);
             ref.current?.focus();
         }
     }, [autofocus]);
 
     const onChangeHandler = (e: React.ChangeEvent<HTMLInputElement>) => {
         onChange?.(e.target.value);
-        setCaretPosition(e.target.value.length);
     };
 
-    const onBlur = () => {
-        setIsFocused(false);
-    };
-
-    const onFocus = () => {
-        setIsFocused(true);
-    };
-
-    const onSelect = (e: any) => {
-        setCaretPosition(e?.target?.selectionStart || 0);
+    const toggleShowPassword = () => {
+        setShowPassword((prev) => !prev);
     };
 
     const mods: Mods = {
@@ -74,21 +66,24 @@ export const Input = memo((props: InputProps) => {
             <div className={cls.caretWrapper}>
                 <input
                     ref={ref}
-                    type={type}
+                    type={inputType}
                     value={value}
                     onChange={onChangeHandler}
-                    className={cls.input}
-                    onFocus={onFocus}
-                    onBlur={onBlur}
-                    onSelect={onSelect}
+                    className={classNames(cls.input, {
+                        [cls.withToggle]: isPassword,
+                    })}
                     readOnly={readOnly}
                     {...otherProps}
                 />
-                {isCaretVisible && (
-                    <span
-                        className={cls.caret}
-                        style={{ left: `${caretPosition * 9}px` }}
-                    />
+                {isPassword && (
+                    <button
+                        type="button"
+                        className={cls.passwordToggle}
+                        onClick={toggleShowPassword}
+                        aria-label={showPassword ? 'Hide password' : 'Show password'}
+                    >
+                        {showPassword ? <EyeOffIcon /> : <EyeOpenIcon />}
+                    </button>
                 )}
             </div>
         </div>
