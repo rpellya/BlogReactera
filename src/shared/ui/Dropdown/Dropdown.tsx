@@ -68,7 +68,15 @@ export const Dropdown = ({
                                 to={item.href}
                                 as={DropDownAppLink}
                             >
-                                {item.content}
+                                {({ active }) => (
+                                    <div
+                                        className={classNames(cls.item, {
+                                            [cls.active]: active,
+                                        })}
+                                    >
+                                        {item.content}
+                                    </div>
+                                )}
                             </Menu.Item>
                         );
                     }
