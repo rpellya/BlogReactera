@@ -480,7 +480,7 @@
       "id": "10",
       "title": "Julia: Высокопроизводительные научные вычисления",
       "subtitle": "Почему Julia стала популярной среди ученых и инженеров",
-      "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Julia_Programming_Language_Logo.svg/124px-Julia_Programming_Language_Logo.svg.png",
+      "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Julia_Programming_Language_Logo.svg/250px-Julia_Programming_Language_Logo.svg.png",
       "createdAt": "03.12.2025",
       "userId": "1",
       "views": 2468,
@@ -793,6 +793,693 @@
           "id": "4",
           "type": "CODE",
           "code": "import pandas as pd\nfrom sklearn.ensemble import RandomForestRegressor\n\ndata = pd.read_csv('stock_data.csv')\nmodel = RandomForestRegressor().fit(data[['open', 'high', 'low']], data['close'])"
+        }
+      ]
+    },
+    {
+      "id": "18",
+      "title": "TypeScript 5",
+      "subtitle": "Главные улучшения типизации и производительности",
+      "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Typescript_logo_2020.svg/960px-Typescript_logo_2020.svg.png",
+      "createdAt": "02.02.2025",
+      "userId": "1",
+      "views": 1240,
+      "type": [
+        "IT"
+      ],
+      "blocks": [
+        {
+          "id": "1",
+          "type": "TEXT",
+          "title": "Зачем обновляться на TypeScript 5",
+          "paragraphs": [
+            "TypeScript 5 переписан на ECMAScript-модули, благодаря чему размер пакета уменьшился почти вдвое, а скорость сборки в крупных проектах заметно выросла.",
+            "Особое внимание уделено декораторам стандарта TC39 и параметрам типов const, которые упрощают работу с литеральными типами."
+          ]
+        },
+        {
+          "id": "2",
+          "type": "CODE",
+          "code": "function getNamesExactly<const T extends { names: readonly string[] }>(arg: T): T[\"names\"] {\n  return arg.names;\n}\nconst names = getNamesExactly({ names: [\"Alice\", \"Bob\"] });"
+        }
+      ]
+    },
+    {
+      "id": "19",
+      "title": "Vite vs Webpack",
+      "subtitle": "Почему современные проекты выбирают Vite",
+      "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Vitejs-logo.svg/960px-Vitejs-logo.svg.png",
+      "createdAt": "05.02.2025",
+      "userId": "2",
+      "views": 980,
+      "type": [
+        "IT"
+      ],
+      "blocks": [
+        {
+          "id": "1",
+          "type": "TEXT",
+          "title": "Мгновенный старт dev-сервера",
+          "paragraphs": [
+            "В отличие от Webpack, который собирает весь бандл перед запуском, Vite использует нативные ES-модули в браузере и трансформирует файлы только по запросу.",
+            "Для продакшен-сборки под капотом применяется Rollup, что даёт компактный и оптимизированный результат."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "20",
+      "title": "Docker для фронтендера",
+      "subtitle": "Контейнеризация React-приложения за 10 минут",
+      "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Docker_%28container_engine%29_logo.svg/960px-Docker_%28container_engine%29_logo.svg.png",
+      "createdAt": "09.02.2025",
+      "userId": "1",
+      "views": 1520,
+      "type": [
+        "IT"
+      ],
+      "blocks": [
+        {
+          "id": "1",
+          "type": "TEXT",
+          "title": "Многоэтапная сборка",
+          "paragraphs": [
+            "Multi-stage build позволяет собрать статику в образе с Node.js, а в финальный контейнер скопировать только готовые файлы и Nginx.",
+            "Так итоговый образ весит около 25 МБ вместо 1 ГБ."
+          ]
+        },
+        {
+          "id": "2",
+          "type": "CODE",
+          "code": "FROM node:20-alpine AS build\nWORKDIR /app\nCOPY package*.json ./\nRUN npm ci\nCOPY . .\nRUN npm run build\n\nFROM nginx:alpine\nCOPY --from=build /app/build /usr/share/nginx/html"
+        }
+      ]
+    },
+    {
+      "id": "21",
+      "title": "Feature-Sliced Design",
+      "subtitle": "Как масштабировать архитектуру React-проекта",
+      "img": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80",
+      "createdAt": "12.02.2025",
+      "userId": "1",
+      "views": 2110,
+      "type": [
+        "IT"
+      ],
+      "blocks": [
+        {
+          "id": "1",
+          "type": "TEXT",
+          "title": "Слои и слайсы",
+          "paragraphs": [
+            "FSD разделяет приложение на чёткие слои: app, pages, widgets, features, entities и shared. Импорты разрешены только сверху вниз.",
+            "Такая дисциплина снижает связность модулей и облегчает онбординг новых разработчиков в команду."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "22",
+      "title": "Инфляция и ключевая ставка",
+      "subtitle": "Как центральные банки охлаждают экономику",
+      "img": "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1200&q=80",
+      "createdAt": "14.02.2025",
+      "userId": "3",
+      "views": 845,
+      "type": [
+        "ECONOMICS"
+      ],
+      "blocks": [
+        {
+          "id": "1",
+          "type": "TEXT",
+          "title": "Механизм работы ставки",
+          "paragraphs": [
+            "Повышение ключевой ставки делает кредиты дороже, а вклады — привлекательнее. Это снижает потребительский спрос и замедляет рост цен.",
+            "Эффект от изменения ставки обычно проявляется с лагом в несколько кварталов."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "23",
+      "title": "Фондовый рынок для начинающих",
+      "subtitle": "Акции, облигации и ETF простыми словами",
+      "img": "https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?auto=format&fit=crop&w=1200&q=80",
+      "createdAt": "17.02.2025",
+      "userId": "2",
+      "views": 1320,
+      "type": [
+        "ECONOMICS"
+      ],
+      "blocks": [
+        {
+          "id": "1",
+          "type": "TEXT",
+          "title": "Диверсификация портфеля",
+          "paragraphs": [
+            "Инвестиции в один актив несут высокий риск. Распределение средств между акциями, облигациями и индексными фондами снижает волатильность.",
+            "Главный инструмент долгосрочного инвестора — сложный процент и регулярное пополнение."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "24",
+      "title": "Чёрные дыры и горизонт событий",
+      "subtitle": "Что происходит со временем рядом с сингулярностью",
+      "img": "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1200&q=80",
+      "createdAt": "20.02.2025",
+      "userId": "3",
+      "views": 2430,
+      "type": [
+        "SCIENCE"
+      ],
+      "blocks": [
+        {
+          "id": "1",
+          "type": "TEXT",
+          "title": "Гравитационное замедление времени",
+          "paragraphs": [
+            "Согласно общей теории относительности Эйнштейна, массивные объекты искривляют пространство-время. Вблизи горизонта событий время для внешнего наблюдателя практически останавливается.",
+            "В 2019 году коллаборация Event Horizon Telescope впервые получила прямое изображение тени чёрной дыры в галактике M87."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "25",
+      "title": "Квантовые компьютеры",
+      "subtitle": "Кубиты, суперпозиция и практические задачи",
+      "img": "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=1200&q=80",
+      "createdAt": "23.02.2025",
+      "userId": "1",
+      "views": 1875,
+      "type": [
+        "SCIENCE",
+        "IT"
+      ],
+      "blocks": [
+        {
+          "id": "1",
+          "type": "TEXT",
+          "title": "От бита к кубиту",
+          "paragraphs": [
+            "Классический бит может находиться только в состоянии 0 или 1. Кубит способен пребывать в суперпозиции обоих состояний одновременно.",
+            "Это открывает перспективы для моделирования молекул, криптографии и задач оптимизации, недоступных обычным суперкомпьютерам."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "26",
+      "title": "Redux Toolkit в продакшене",
+      "subtitle": "RTK Query вместо ручных thunk-ов",
+      "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Redux.png/500px-Redux.png",
+      "createdAt": "26.02.2025",
+      "userId": "1",
+      "views": 1640,
+      "type": [
+        "IT"
+      ],
+      "blocks": [
+        {
+          "id": "1",
+          "type": "TEXT",
+          "title": "Автоматическое кэширование данных",
+          "paragraphs": [
+            "RTK Query берёт на себя загрузку, кэширование, дедупликацию запросов и инвалидацию тегов, избавляя от огромного количества шаблонного кода.",
+            "При этом всё продолжает работать поверх единого Redux-стора с поддержкой DevTools."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "27",
+      "title": "Оптимизация рендеринга в React",
+      "subtitle": "Когда действительно нужны memo, useMemo и useCallback",
+      "img": "https://images.unsplash.com/photo-1633356122544-f134324a6cee?auto=format&fit=crop&w=1200&q=80",
+      "createdAt": "01.03.2025",
+      "userId": "2",
+      "views": 1990,
+      "type": [
+        "IT"
+      ],
+      "blocks": [
+        {
+          "id": "1",
+          "type": "TEXT",
+          "title": "Не оптимизируйте вслепую",
+          "paragraphs": [
+            "Прежде чем оборачивать каждый компонент в memo, стоит измерить реальные задержки с помощью React DevTools Profiler.",
+            "Часто достаточно просто спустить состояние ближе к месту его использования или применить композицию через children."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "28",
+      "title": "CSS Grid на практике",
+      "subtitle": "Адаптивные макеты без медиа-запросов",
+      "img": "https://images.unsplash.com/photo-1507721999472-8ed4421c4af2?auto=format&fit=crop&w=1200&q=80",
+      "createdAt": "04.03.2025",
+      "userId": "1",
+      "views": 1120,
+      "type": [
+        "IT"
+      ],
+      "blocks": [
+        {
+          "id": "1",
+          "type": "CODE",
+          "code": ".grid {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));\n  gap: 16px;\n}"
+        },
+        {
+          "id": "2",
+          "type": "TEXT",
+          "paragraphs": [
+            "Связка auto-fit и minmax автоматически перестраивает карточки в сетке под любую ширину экрана — от смартфона до широкого монитора."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "29",
+      "title": "Телескоп Джеймс Уэбб",
+      "subtitle": "Как мы заглядываем в раннюю Вселенную",
+      "img": "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=1200&q=80",
+      "createdAt": "07.03.2025",
+      "userId": "3",
+      "views": 2890,
+      "type": [
+        "SCIENCE"
+      ],
+      "blocks": [
+        {
+          "id": "1",
+          "type": "TEXT",
+          "title": "Инфракрасное зрение",
+          "paragraphs": [
+            "Зеркало диаметром 6,5 метра из бериллия с золотым покрытием позволяет JWST регистрировать свет самых первых галактик, сформировавшихся спустя сотни миллионов лет после Большого взрыва."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "30",
+      "title": "Web Performance и Core Web Vitals",
+      "subtitle": "Разбираем LCP, INP и CLS",
+      "img": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80",
+      "createdAt": "10.03.2025",
+      "userId": "2",
+      "views": 1310,
+      "type": [
+        "IT"
+      ],
+      "blocks": [
+        {
+          "id": "1",
+          "type": "TEXT",
+          "title": "Ключевые метрики пользовательского опыта",
+          "paragraphs": [
+            "LCP оценивает скорость загрузки главного контента, INP — отзывчивость интерфейса на действия пользователя, а CLS — визуальную стабильность вёрстки."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "31",
+      "title": "Кризисы и экономические циклы",
+      "subtitle": "Фазы роста, пика, спада и восстановления",
+      "img": "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=1200&q=80",
+      "createdAt": "12.03.2025",
+      "userId": "3",
+      "views": 740,
+      "type": [
+        "ECONOMICS"
+      ],
+      "blocks": [
+        {
+          "id": "1",
+          "type": "TEXT",
+          "title": "Почему экономика движется волнами",
+          "paragraphs": [
+            "Чередование периодов экспансии и рецессии связано с кредитными циклами, ожиданиями бизнеса и потребительской уверенностью."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "32",
+      "title": "PostgreSQL для веб-разработчиков",
+      "subtitle": "Индексы B-Tree и оптимизация медленных запросов",
+      "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Postgresql_elephant.svg/960px-Postgresql_elephant.svg.png",
+      "createdAt": "15.03.2025",
+      "userId": "1",
+      "views": 1760,
+      "type": [
+        "IT"
+      ],
+      "blocks": [
+        {
+          "id": "1",
+          "type": "TEXT",
+          "title": "EXPLAIN ANALYZE — лучший друг бэкендера",
+          "paragraphs": [
+            "Перед добавлением индекса всегда проверяйте план выполнения запроса. Иногда проблема кроется не в отсутствии индекса, а в лишнем последовательном сканировании таблицы."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "33",
+      "title": "Редактирование генома CRISPR-Cas9",
+      "subtitle": "Как молекулярные ножницы меняют медицину",
+      "img": "https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=1200&q=80",
+      "createdAt": "18.03.2025",
+      "userId": "3",
+      "views": 1920,
+      "type": [
+        "SCIENCE"
+      ],
+      "blocks": [
+        {
+          "id": "1",
+          "type": "TEXT",
+          "title": "Точная правка ДНК",
+          "paragraphs": [
+            "Технология CRISPR позволяет адресно изменять последовательности генов, открывая путь к лечению наследственных заболеваний."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "34",
+      "title": "Node.js Event Loop",
+      "subtitle": "Микротаски, макротаски и порядок выполнения",
+      "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Node.js_logo.svg/960px-Node.js_logo.svg.png",
+      "createdAt": "21.03.2025",
+      "userId": "1",
+      "views": 2210,
+      "type": [
+        "IT"
+      ],
+      "blocks": [
+        {
+          "id": "1",
+          "type": "TEXT",
+          "title": "Почему Promise выполняется раньше setTimeout",
+          "paragraphs": [
+            "Очередь микротасков (Promise.then, queueMicrotask) очищается полностью после каждой фазы цикла событий, до перехода к следующей макротаске."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "35",
+      "title": "Тестирование с Jest и React Testing Library",
+      "subtitle": "Пишем надёжные юнит- и интеграционные тесты",
+      "img": "https://images.unsplash.com/photo-1516116216624-53e697fedbea?auto=format&fit=crop&w=1200&q=80",
+      "createdAt": "24.03.2025",
+      "userId": "2",
+      "views": 1450,
+      "type": [
+        "IT"
+      ],
+      "blocks": [
+        {
+          "id": "1",
+          "type": "TEXT",
+          "title": "Тестируйте поведение, а не реализацию",
+          "paragraphs": [
+            "Вместо проверки внутреннего стейта компонента используйте запросы по ролям и тексту — так, как интерфейс видит реальный пользователь."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "36",
+      "title": "Нейросети и трансформеры",
+      "subtitle": "Как устроен механизм внимания (Attention)",
+      "img": "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1200&q=80",
+      "createdAt": "27.03.2025",
+      "userId": "1",
+      "views": 3150,
+      "type": [
+        "SCIENCE",
+        "IT"
+      ],
+      "blocks": [
+        {
+          "id": "1",
+          "type": "TEXT",
+          "title": "Прорыв архитектуры Transformer",
+          "paragraphs": [
+            "Механизм self-attention позволяет модели одновременно оценивать связь каждого слова с остальными в контексте, что сделало возможным обучение больших языковых моделей."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "37",
+      "title": "Цифровые валюты центральных банков",
+      "subtitle": "Зачем государства запускают CBDC",
+      "img": "https://images.unsplash.com/photo-1518546305927-5a555bb7020d?auto=format&fit=crop&w=1200&q=80",
+      "createdAt": "30.03.2025",
+      "userId": "3",
+      "views": 960,
+      "type": [
+        "ECONOMICS"
+      ],
+      "blocks": [
+        {
+          "id": "1",
+          "type": "TEXT",
+          "title": "Третья форма денег",
+          "paragraphs": [
+            "Цифровые валюты дополняют наличные и безналичные средства, обеспечивая быстрые расчёты без посредников и более прозрачную финансовую политику."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "38",
+      "title": "CI/CD с GitHub Actions",
+      "subtitle": "Автоматизируем линтеры, тесты и деплой",
+      "img": "https://images.unsplash.com/photo-1618401471353-b98afee0b2eb?auto=format&fit=crop&w=1200&q=80",
+      "createdAt": "02.04.2025",
+      "userId": "2",
+      "views": 1580,
+      "type": [
+        "IT"
+      ],
+      "blocks": [
+        {
+          "id": "1",
+          "type": "TEXT",
+          "title": "Пайплайн на каждый Pull Request",
+          "paragraphs": [
+            "Запуск ESLint, Stylelint, проверки типов и юнит-тестов в CI защищает основную ветку от случайных регрессий."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "39",
+      "title": "Микрофронтенды",
+      "subtitle": "Когда стоит делить фронтенд на части",
+      "img": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80",
+      "createdAt": "05.04.2025",
+      "userId": "1",
+      "views": 1180,
+      "type": [
+        "IT"
+      ],
+      "blocks": [
+        {
+          "id": "1",
+          "type": "TEXT",
+          "title": "Цена независимого деплоя",
+          "paragraphs": [
+            "Микрофронтенды хороши для больших организаций с десятками команд, но в небольших проектах чаще создают лишнюю сложность и дублирование зависимостей."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "40",
+      "title": "Энергетика будущего: термоядерный синтез",
+      "subtitle": "Прогресс проектов ITER и частных стартапов",
+      "img": "https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=1200&q=80",
+      "createdAt": "08.04.2025",
+      "userId": "3",
+      "views": 1690,
+      "type": [
+        "SCIENCE"
+      ],
+      "blocks": [
+        {
+          "id": "1",
+          "type": "TEXT",
+          "title": "Звезда в лаборатории",
+          "paragraphs": [
+            "Управляемый термоядерный синтез обещает практически неисчерпаемый источник чистой энергии без риска масштабных аварий и долгоживущих отходов."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "41",
+      "title": "Доступность (a11y) в веб-интерфейсах",
+      "subtitle": "Семантика HTML, фокус и ARIA-атрибуты",
+      "img": "https://images.unsplash.com/photo-1522542550221-31fd19575a2d?auto=format&fit=crop&w=1200&q=80",
+      "createdAt": "11.04.2025",
+      "userId": "2",
+      "views": 890,
+      "type": [
+        "IT"
+      ],
+      "blocks": [
+        {
+          "id": "1",
+          "type": "TEXT",
+          "title": "Начинайте с нативных тегов",
+          "paragraphs": [
+            "Правильный выбор button, nav, main и label решает большую часть задач доступности без сложных ARIA-конструкций."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "42",
+      "title": "Мировая логистика и цепочки поставок",
+      "subtitle": "Как морские перевозки влияют на цены товаров",
+      "img": "https://images.unsplash.com/photo-1494412651409-8963ce7935a7?auto=format&fit=crop&w=1200&q=80",
+      "createdAt": "14.04.2025",
+      "userId": "3",
+      "views": 680,
+      "type": [
+        "ECONOMICS"
+      ],
+      "blocks": [
+        {
+          "id": "1",
+          "type": "TEXT",
+          "title": "Контейнеры, которые изменили мир",
+          "paragraphs": [
+            "Свыше 80% международной торговли осуществляется морским транспортом, поэтому любой сбой в ключевых проливах мгновенно отражается на стоимости электроники и сырья."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "43",
+      "title": "GraphQL vs REST API",
+      "subtitle": "Сравнение подходов на реальных кейсах",
+      "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/GraphQL_Logo.svg/960px-GraphQL_Logo.svg.png",
+      "createdAt": "17.04.2025",
+      "userId": "1",
+      "views": 1540,
+      "type": [
+        "IT"
+      ],
+      "blocks": [
+        {
+          "id": "1",
+          "type": "TEXT",
+          "title": "Проблема over-fetching и under-fetching",
+          "paragraphs": [
+            "GraphQL позволяет клиенту запрашивать ровно те поля, которые нужны для конкретного экрана, тогда как REST выигрывает за счёт простоты HTTP-кэширования."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "44",
+      "title": "Экзопланеты и поиск жизни",
+      "subtitle": "Какие миры считаются потенциально обитаемыми",
+      "img": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=80",
+      "createdAt": "20.04.2025",
+      "userId": "3",
+      "views": 2150,
+      "type": [
+        "SCIENCE"
+      ],
+      "blocks": [
+        {
+          "id": "1",
+          "type": "TEXT",
+          "title": "Зона обитаемости",
+          "paragraphs": [
+            "Учёные уже открыли более 5000 экзопланет. Особый интерес представляют каменистые планеты на таком расстоянии от звезды, где вода может существовать в жидкой форме."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "45",
+      "title": "Поведенческая экономика",
+      "subtitle": "Почему люди принимают нерациональные решения",
+      "img": "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1200&q=80",
+      "createdAt": "23.04.2025",
+      "userId": "2",
+      "views": 1090,
+      "type": [
+        "ECONOMICS",
+        "SCIENCE"
+      ],
+      "blocks": [
+        {
+          "id": "1",
+          "type": "TEXT",
+          "title": "Когнитивные искажения в финансах",
+          "paragraphs": [
+            "Эффект якоря, неприятие потерь и стадное чувство часто мешают принимать взвешенные решения при покупках и инвестициях."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "46",
+      "title": "Next.js App Router",
+      "subtitle": "Серверные и клиентские компоненты в действии",
+      "img": "https://images.unsplash.com/photo-1504639725590-34d0984388bd?auto=format&fit=crop&w=1200&q=80",
+      "createdAt": "26.04.2025",
+      "userId": "1",
+      "views": 2340,
+      "type": [
+        "IT"
+      ],
+      "blocks": [
+        {
+          "id": "1",
+          "type": "TEXT",
+          "title": "Новый подход к роутингу и загрузке данных",
+          "paragraphs": [
+            "App Router объединяет вложенные layout-ы, стриминг через Suspense и React Server Components, уменьшая объём JavaScript, отправляемого в браузер."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "47",
+      "title": "Основы кибербезопасности веба",
+      "subtitle": "Защита от XSS, CSRF и утечек токенов",
+      "img": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1200&q=80",
+      "createdAt": "29.04.2025",
+      "userId": "1",
+      "views": 1820,
+      "type": [
+        "IT"
+      ],
+      "blocks": [
+        {
+          "id": "1",
+          "type": "TEXT",
+          "title": "Базовые правила безопасности",
+          "paragraphs": [
+            "Храните сессионные токены в HttpOnly-куках, экранируйте пользовательский ввод и настраивайте строгие заголовки Content-Security-Policy."
+          ]
         }
       ]
     }
