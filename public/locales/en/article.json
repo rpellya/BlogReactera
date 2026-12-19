@@ -12,7 +12,8 @@
     "descending": "descending",
     "All articles": "All articles",
     "IT": "IT",
-    "Economics": "Economic",
+    "Economics": "Economics",
     "Science": "Science",
-    "Articles not found": "Articles not found"
+    "Articles not found": "Articles not found",
+    "Error": "Error"
 }

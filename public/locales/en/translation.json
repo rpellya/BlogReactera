@@ -4,11 +4,11 @@
     "Main": "Main",
     "About us": "About us",
     "Profile": "Profile",
-    "Arictles": "Arictles",
+    "Arictles": "Articles",
     "Profile page": "Profile page",
     "Page not found": "Page not found",
     "Loading": "Loading",
-    "An unforeseen mistake occurred": "An unforeseen mistake occurred",
+    "An unforeseen mistake occurred": "An unexpected error occurred",
     "Refresh the page": "Refresh the page",
     "Short language": "En",
     "Increment": "Increment",
@@ -17,7 +17,9 @@
     "Enter username": "Enter username",
     "Enter password": "Enter password",
     "Auth form": "Auth form",
-    "You introduced a wrong login or password": "You introduced a wrong login or password",
+    "You introduced a wrong login or password": "You entered an incorrect login or password",
     "Logout": "Logout",
-    "Select currency": "Select currency"
+    "Select currency": "Select currency",
+    "Admin panel": "Admin panel",
+    "Forbidden access": "This page is not accessible"
 }

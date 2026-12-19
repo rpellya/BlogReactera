@@ -30,22 +30,21 @@ interface ProfileCardProps {
  * Profile card component for disp user profile information
  * This component isn't depended on any other state
  */
-export const ProfileCard = (props: ProfileCardProps) => {
-    const {
-        className,
-        data,
-        error,
-        isLoading,
-        readonly = false,
-        onChangeFirstname,
-        onChangeLastname,
-        onChangeAge,
-        onChangeCity,
-        onChangeUsername,
-        onChangeAvatar,
-        onChangeCurrency,
-        onChangeCountry,
-    } = props;
+export const ProfileCard = ({
+    className,
+    data,
+    error,
+    isLoading,
+    readonly = false,
+    onChangeFirstname,
+    onChangeLastname,
+    onChangeAge,
+    onChangeCity,
+    onChangeUsername,
+    onChangeAvatar,
+    onChangeCurrency,
+    onChangeCountry,
+}: ProfileCardProps) => {
     const { t } = useTranslation('profile');
 
     if (isLoading) {
@@ -104,12 +103,14 @@ export const ProfileCard = (props: ProfileCardProps) => {
                 placeholder={t('Your name')}
                 readOnly={readonly}
                 onChange={onChangeFirstname}
+                data-testid="ProfileCard.firstname"
             />
             <Input
                 value={data?.lastname || ''}
                 placeholder={t('Your lastname')}
                 readOnly={readonly}
                 onChange={onChangeLastname}
+                data-testid="ProfileCard.lastname"
             />
             <Input
                 value={data?.age}
@@ -117,6 +118,7 @@ export const ProfileCard = (props: ProfileCardProps) => {
                 readOnly={readonly}
                 onChange={onChangeAge}
                 onKeyPress={onKeyPress}
+                data-testid="ProfileCard.age"
             />
             <Input
                 value={data?.city || ''}

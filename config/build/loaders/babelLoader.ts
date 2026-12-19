@@ -1,8 +1,13 @@
+import babelPemovePropsPlugin from '../../babel/babelPemovePropsPlugin';
 import { BuildOptions } from '../types/config';
 
-export function babelLoaders({ isDev }: BuildOptions) {
+interface BuildBabelLoaderProps extends BuildOptions {
+    isTsx?: boolean;
+}
+
+export function babelLoaders({ isDev, isTsx }: BuildBabelLoaderProps) {
     return {
-        test: /\.(js|jsx|tsx)$/,
+        test: isTsx ? /\.(jsx|tsx)$/ : /\.(js|ts)$/,
         exclude: /node_modules/,
         use: {
             loader: 'babel-loader',
@@ -10,11 +15,16 @@ export function babelLoaders({ isDev }: BuildOptions) {
                 presets: ['@babel/preset-env'],
                 plugins: [
                     [
-                        'i18next-extract',
+                        "@babel/plugin-transform-typescript",
                         {
-                            locales: ['ru', 'en'],
-                            keyAsDefaultValue: true,
-                        },
+                            isTsx
+                        }
+                    ],
+                    "@babel/plugin-transform-runtime",
+                    isTsx && !isDev && [babelPemovePropsPlugin,
+                        {
+                            props: ['data-testid']
+                        }
                     ],
                     isDev && require.resolve('react-refresh/babel'),
                 ].filter(Boolean),

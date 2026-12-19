@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Button, ButtonVariant } from 'shared/ui/Button/Button';
 import { Input } from 'shared/ui/Input/Input';
 import { useSelector } from 'react-redux';
-import { memo, useCallback } from 'react';
+import { FormEvent, memo, useCallback } from 'react';
 import { Text, TextTheme } from 'shared/ui/Text/Text';
 import {
     DynamicModuleLoader,
@@ -51,16 +51,24 @@ const LoginForm = memo(({ className, onSuccess }: LoginFormProps) => {
         [dispatch],
     );
 
-    const onLoginClick = useCallback(async () => {
-        const result = await dispatch(loginByUsername({ username, password }));
-        if (result.meta.requestStatus === 'fulfilled') {
-            onSuccess();
-        }
-    }, [dispatch, password, username, onSuccess]);
+    const onLoginClick = useCallback(
+        async (e?: FormEvent) => {
+            e?.preventDefault();
+            if (isLoading) return;
+            const result = await dispatch(loginByUsername({ username, password }));
+            if (result.meta.requestStatus === 'fulfilled') {
+                onSuccess();
+            }
+        },
+        [dispatch, password, username, onSuccess, isLoading],
+    );
 
     return (
         <DynamicModuleLoader reducers={initialReducers}>
-            <div className={classNames(cls.LoginForm, {}, [className])}>
+            <form
+                onSubmit={onLoginClick}
+                className={classNames(cls.LoginForm, {}, [className])}
+            >
                 <Text title={t('Auth form')} />
                 {error && (
                     <Text
@@ -77,21 +85,21 @@ const LoginForm = memo(({ className, onSuccess }: LoginFormProps) => {
                     placeholder={t('Enter username')}
                 />
                 <Input
-                    type="text"
+                    type="password"
                     value={password}
                     className={cls.input}
                     onChange={onChangePassword}
                     placeholder={t('Enter password')}
                 />
                 <Button
+                    type="submit"
                     disabled={isLoading}
-                    onClick={onLoginClick}
                     className={cls.loginBtn}
                     theme={ButtonVariant.OUTLINE}
                 >
                     {t('Login')}
                 </Button>
-            </div>
+            </form>
         </DynamicModuleLoader>
     );
 });

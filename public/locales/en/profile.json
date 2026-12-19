@@ -2,10 +2,10 @@
     "Profile": "Profile",
     "Edit": "Edit",
     "Try to update the page": "Try to update the page",
-    "There was an error": "Try to update the page",
+    "There was an error": "There was an error",
     "profile.Your name": "Your name",
     "Your name": "Your name",
-    "Your lastname": "Your lastname",
+    "Your lastname": "Your last name",
     "Save": "Save",
     "Cancel": "Cancel",
     "Your age": "Your age",
@@ -20,5 +20,6 @@
         "incorrectUserData": "Incorrect user data",
         "noData": "No data",
         "serverError": "Server error"
-    }
+    },
+    "notFound": "Profile not found"
 }
