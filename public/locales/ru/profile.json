@@ -11,6 +11,7 @@
     "City": "Город",
     "Enter username": "Введите имя пользователя",
     "Enter link to avatar": "Введите ссылку для аватара",
+    "Select currency": "Выберите валюту",
     "Select country": "Выберите страну",
     "errors": {
         "incorrectAge": "Введите корректный возраст",

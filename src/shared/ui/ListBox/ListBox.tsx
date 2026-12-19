@@ -44,7 +44,11 @@ export const ListBox = ({
 
     return (
         <HStack>
-            {label && <span className={cls.label}>{`${label} >`}</span>}
+            {label && (
+                <span className={classNames(cls.label, { [cls.disabled]: readonly })}>
+                    {`${label} >`}
+                </span>
+            )}
             <HListBox
                 as="div"
                 value={value}
