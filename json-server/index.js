@@ -9,19 +9,23 @@ const router = jsonServer.router(path.resolve(__dirname, 'db.json'));
 server.use(jsonServer.defaults({}));
 server.use(jsonServer.bodyParser);
 
-// Нужно для небольшой задержки, чтобы запрос проходил не мгновенно, имитация реального апи
-server.use(async (req, res, next) => {
-    await new Promise((res) => {
-        setTimeout(res, 800);
+// Задержка только для локального dev-режима (имитация реального API)
+if (!process.env.VERCEL) {
+    server.use(async (req, res, next) => {
+        await new Promise((resolve) => {
+            setTimeout(resolve, 800);
+        });
+        next();
     });
-    next();
-});
+}
 
 // Эндпоинт для логина
 server.post('/login', (req, res) => {
     try {
         const { username, password } = req.body;
-        const db = JSON.parse(fs.readFileSync(path.resolve(__dirname, 'db.json'), 'UTF-8'));
+        const db = JSON.parse(
+            fs.readFileSync(path.resolve(__dirname, 'db.json'), 'UTF-8'),
+        );
         const { users = [] } = db;
 
         const userFromBd = users.find(
@@ -51,7 +55,12 @@ server.use((req, res, next) => {
 
 server.use(router);
 
-// запуск сервера
-server.listen(8000, () => {
-    console.log('server is running on 8000 port');
-});
+// запуск сервера (локально); на Vercel экспортируем server как serverless-функцию
+if (!process.env.VERCEL) {
+    const PORT = process.env.PORT || 8000;
+    server.listen(PORT, () => {
+        console.log(`server is running on ${PORT} port`);
+    });
+}
+
+module.exports = server;

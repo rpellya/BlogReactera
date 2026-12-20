@@ -1,0 +1,16 @@
+{
+    "name": "blogreactera-json-server",
+    "version": "1.0.0",
+    "description": "JSON Server for BlogReactera",
+    "main": "index.js",
+    "scripts": {
+        "start": "node ./index.js"
+    },
+    "keywords": [],
+    "author": "",
+    "license": "ISC",
+    "dependencies": {
+        "cors": "^2.8.5",
+        "json-server": "^0.17.0"
+    }
+}
