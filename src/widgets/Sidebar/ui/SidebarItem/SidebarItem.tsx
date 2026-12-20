@@ -24,6 +24,8 @@ export const SidebarItem = memo(({ item, collapsed }: SidebarItemProps) => {
             to={item.path}
             theme={AppLinkTheme.SECONDARY}
             className={classNames('', { [cls.collapsed]: collapsed })}
+            title={collapsed ? t(item.text) : undefined}
+            aria-label={collapsed ? t(item.text) : undefined}
         >
             <HStack>
                 <item.Icon className={cls.icon} />

@@ -8,13 +8,24 @@
 
     // skeleton
     --skeleton-color: #e8e8ea;
-    --skeleton-shadow: rgba(0 0 0 / 20%);
+    --skeleton-shadow: rgb(0 0 0 / 20%);
 
     // code
     --code-bg: #f5ede1;
 
     // card
     --card-bg: #e4dfd9;
+    --card-border-gradient:
+        linear-gradient(
+            135deg,
+            rgb(255 255 255 / 80%) 0%,
+            rgb(29 20 0 / 12%) 42%,
+            rgb(29 20 0 / 8%) 72%,
+            rgb(232 175 31 / 36%) 100%
+        );
+
+    // border
+    --border-color: rgb(29 20 0 / 16%);
 
     // listbox
     --listbox-bg: #e7e7e7;

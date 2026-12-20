@@ -1,3 +1,9 @@
 {
-    "About us": "About us"
+    "About us": "About",
+    "Subtitle": "A blog application built with React and TypeScript",
+    "Project title": "Blog Reactera",
+    "Project description": "A pet project for reading articles, managing user profiles, and posting comments. Built with Feature-Sliced Design (FSD), internationalization, theme switching, Storybook, and automated tests.",
+    "Author title": "Author",
+    "Author description": "Roman Pellya (Pellya) — Frontend Developer based in St. Petersburg. Focused on SPA architecture, performance, and UI platforms with React and TypeScript.",
+    "Open portfolio": "Portfolio & resume:"
 }

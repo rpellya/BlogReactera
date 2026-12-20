@@ -1,21 +1,32 @@
 .App_dark_theme {
-    --bg-color: #1d1400;
-    --inverted-bg-color: #fff;
-    --primary-color: #fbf8f4;
-    --secondary-color: #f7ead8;
-    --inverted-primary-color: #1c274c;
-    --inverted-secondary-color: #003dba;
+    --bg-color: #211b1a;
+    --inverted-bg-color: #e8d8ce;
+    --primary-color: #e8d8ce;
+    --secondary-color: #c1a094;
+    --inverted-primary-color: #211b1a;
+    --inverted-secondary-color: #60433d;
 
     // skeleton
-    --skeleton-color: #434343;
-    --skeleton-shadow: #434343;
+    --skeleton-color: #60433d;
+    --skeleton-shadow: rgb(33 27 26 / 45%);
 
     // code
-    --code-bg: #2d1e02;
+    --code-bg: #382a28;
 
     // card
-    --card-bg: #271b00;
+    --card-bg: #382a28;
+    --card-border-gradient:
+        linear-gradient(
+            135deg,
+            rgb(255 255 255 / 44%) 0%,
+            rgb(193 160 148 / 24%) 38%,
+            rgb(96 67 61 / 14%) 68%,
+            rgb(145 107 96 / 44%) 100%
+        );
+
+    // border
+    --border-color: rgb(193 160 148 / 24%);
 
     // listbox
-    --listbox-bg: #271b00;
+    --listbox-bg: #382a28;
 }

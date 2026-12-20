@@ -4,15 +4,22 @@
     background-color: var(--inverted-bg-color);
     display: flex;
     align-items: center;
-    padding: 20px;
+    padding: 0 20px;
 }
 
-.links,
-.dropdown {
+.actions {
+    margin-left: auto;
+}
+
+.themeSwitcher {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.links {
     display: flex;
-    justify-content: flex-end;
-    width: 100%;
-    column-gap: 10px;
+    align-items: center;
 }
 
 .mainLink {

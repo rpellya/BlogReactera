@@ -21,5 +21,11 @@
     "Logout": "Выйти",
     "Select currency": "Выберите валюту",
     "Admin panel": "Админка",
-    "Forbidden access": "Нет доступа к этой странице"
+    "Forbidden access": "Нет доступа к этой странице",
+    "Language switcher. Current: {{lang}}": "Переключатель языка. Текущий: {{lang}}",
+    "Switch language": "Переключить язык",
+    "Created by": "Создано",
+    "Collapse": "Свернуть",
+    "Collapse sidebar": "Свернуть меню",
+    "Expand sidebar": "Развернуть меню"
 }
