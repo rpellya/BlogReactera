@@ -1,0 +1,83 @@
+.content {
+    max-width: 720px;
+    width: 100%;
+}
+
+.card {
+    width: 100%;
+}
+
+.stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.badge {
+    position: relative;
+    padding: 4px 10px;
+    border-radius: 9999px;
+    font: var(--font-s);
+    font-weight: 500;
+    color: var(--primary-color);
+
+    &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 9999px;
+        background-color: var(--primary-color);
+        opacity: 0.08;
+        pointer-events: none;
+    }
+}
+
+.actions {
+    flex-wrap: wrap;
+}
+
+.primaryLink,
+.secondaryLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 8px;
+    text-decoration: none;
+    font: var(--font-m);
+    font-weight: 500;
+    transition: opacity 0.2s ease;
+}
+
+.primaryLink {
+    background-color: var(--primary-color);
+    color: var(--bg-color);
+}
+
+.secondaryLink {
+    border: 1px solid var(--primary-color);
+    color: var(--primary-color);
+    background-color: transparent;
+}
+
+.primaryLink:hover,
+.secondaryLink:hover {
+    opacity: 0.85;
+}
+
+.primaryLink:focus-visible,
+.secondaryLink:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+.domain {
+    opacity: 0.85;
+}
+
+.copyright {
+    font: var(--font-s);
+    color: var(--secondary-color);
+    opacity: 0.7;
+    padding-top: 4px;
+}

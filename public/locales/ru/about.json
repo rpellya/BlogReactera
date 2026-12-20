@@ -1,3 +1,9 @@
 {
-    "About us": "О нас"
+    "About us": "О проекте",
+    "Subtitle": "Блог-приложение на React и TypeScript",
+    "Project title": "Blog Reactera",
+    "Project description": "Учебный и pet-проект для работы со статьями, профилем пользователя и комментариями. Построен по архитектуре Feature-Sliced Design (FSD) с поддержкой локализации, переключения тем, Storybook и автотестов.",
+    "Author title": "Автор проекта",
+    "Author description": "Роман Пелля (Pellya) — Frontend-разработчик из Санкт-Петербурга. Занимаюсь архитектурой SPA, производительностью и UI-платформами на React и TypeScript.",
+    "Open portfolio": "Портфолио и резюме:"
 }

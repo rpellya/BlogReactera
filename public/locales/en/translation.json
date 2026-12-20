@@ -21,5 +21,11 @@
     "Logout": "Logout",
     "Select currency": "Select currency",
     "Admin panel": "Admin panel",
-    "Forbidden access": "This page is not accessible"
+    "Forbidden access": "This page is not accessible",
+    "Language switcher. Current: {{lang}}": "Language switcher. Current: {{lang}}",
+    "Switch language": "Switch language",
+    "Created by": "Designed by",
+    "Collapse": "Collapse",
+    "Collapse sidebar": "Collapse sidebar",
+    "Expand sidebar": "Expand sidebar"
 }

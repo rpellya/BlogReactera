@@ -13,6 +13,8 @@ import {
 import { Dropdown } from 'shared/ui/Dropdown/Dropdown';
 import { Avatar } from 'shared/ui/Avatar/Avatar';
 import { RoutePath } from 'shared/config/routeConfig/routeConfig';
+import { ThemeSwitcher } from 'shared/ui/ThemeSwitcher/ThemeSwitcher';
+import { HStack } from 'shared/ui/Stack';
 import cls from './Navbar.module.scss';
 
 interface NavbarProps {
@@ -38,46 +40,43 @@ export const Navbar = memo(({ className }: NavbarProps) => {
         dispatch(userActions.logout());
     }, [dispatch]);
 
-    if (authData) {
-        return (
-            <header className={classNames(cls.Navbar, {}, [className])}>
-                <Dropdown
-                    direction="bottomLeft"
-                    className={cls.dropdown}
-                    items={[
-                        ...(isAdminPanelAvailable
-                            ? [
-                                  {
-                                      content: t('Admin panel'),
-                                      href: RoutePath.admin_panel,
-                                  },
-                              ]
-                            : []),
-                        {
-                            content: t('Profile'),
-                            href: RoutePath.profile + authData.id,
-                        },
-                        {
-                            content: t('Logout'),
-                            onClick: onLogout,
-                        },
-                    ]}
-                    trigger={<Avatar size={30} src={authData.avatar} />}
-                />
-                <LoginModal isOpen={isAuthModal} onClose={onCloseModal} />
-            </header>
-        );
-    }
-
     return (
         <header className={classNames(cls.Navbar, {}, [className])}>
-            <Button
-                theme={ButtonVariant.CLEAR_INVERTED}
-                className={cls.links}
-                onClick={onShowModal}
-            >
-                {t('Login')}
-            </Button>
+            <HStack align="center" gap="16" className={cls.actions}>
+                <ThemeSwitcher className={cls.themeSwitcher} />
+                {authData ? (
+                    <Dropdown
+                        direction="bottomLeft"
+                        items={[
+                            ...(isAdminPanelAvailable
+                                ? [
+                                      {
+                                          content: t('Admin panel'),
+                                          href: RoutePath.admin_panel,
+                                      },
+                                  ]
+                                : []),
+                            {
+                                content: t('Profile'),
+                                href: RoutePath.profile + authData.id,
+                            },
+                            {
+                                content: t('Logout'),
+                                onClick: onLogout,
+                            },
+                        ]}
+                        trigger={<Avatar size={30} src={authData.avatar} />}
+                    />
+                ) : (
+                    <Button
+                        theme={ButtonVariant.CLEAR_INVERTED}
+                        className={cls.links}
+                        onClick={onShowModal}
+                    >
+                        {t('Login')}
+                    </Button>
+                )}
+            </HStack>
             {isAuthModal && (
                 <LoginModal isOpen={isAuthModal} onClose={onCloseModal} />
             )}

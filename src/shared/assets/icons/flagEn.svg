@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 40" width="16" height="11">
+    <defs>
+        <clipPath id="flagEnRadius">
+            <rect width="60" height="40" rx="7" />
+        </clipPath>
+    </defs>
+    <g clip-path="url(#flagEnRadius)">
+        <path d="M0 0v40h60V0z" fill="#012169" />
+        <path d="M0 0l60 40m0-40L0 40" stroke="#FFFFFF" stroke-width="8" />
+        <path d="M0 0l30 20m30 20L30 20m0 0l30-20M0 40l30-20" stroke="#C8102E" stroke-width="4" />
+        <path d="M30 0v40M0 20h60" stroke="#FFFFFF" stroke-width="14" />
+        <path d="M30 0v40M0 20h60" stroke="#C8102E" stroke-width="8" />
+    </g>
+</svg>
