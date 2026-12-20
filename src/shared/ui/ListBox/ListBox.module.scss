@@ -18,8 +18,10 @@
     position: absolute;
     z-index: 10000;
     background: var(--listbox-bg);
-    border-radius: 4px;
-    box-shadow: 4px 4px 8px var(--listbox-bg);
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 8px 24px var(--skeleton-shadow);
+    overflow: hidden;
 }
 
 .item {

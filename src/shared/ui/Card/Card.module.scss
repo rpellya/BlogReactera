@@ -1,7 +1,23 @@
 .Card {
+    position: relative;
     padding: 15px;
     border-radius: 12px;
     background-color: var(--card-bg);
+    isolation: isolate;
+
+    &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        padding: 1px;
+        border-radius: inherit;
+        background: var(--card-border-gradient);
+        mask:
+            linear-gradient(#fff 0 0) content-box,
+            linear-gradient(#fff 0 0);
+        mask-composite: exclude;
+        pointer-events: none;
+    }
 }
 
 .normal {
@@ -9,7 +25,12 @@
 }
 
 .outlined {
-    border: 1px solid var(--primary-color);
+    border: 1px solid var(--border-color);
+    background-color: transparent;
+
+    &::before {
+        content: none;
+    }
 }
 
 @media (max-width: 700px) {

@@ -1,5 +1,6 @@
 .Code {
-    border: 1px solid var(--primary-color);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
     padding: 20px;
     position: relative;
     background-color: var(--code-bg);

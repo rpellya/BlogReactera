@@ -1,4 +1,21 @@
 .CommentCard {
-    padding: 10px;
-    border: 1px solid var(--primary-color);
+    position: relative;
+    padding: 12px;
+    border-radius: 12px;
+    background-color: var(--card-bg);
+    isolation: isolate;
+
+    &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        padding: 1px;
+        border-radius: inherit;
+        background: var(--card-border-gradient);
+        mask:
+            linear-gradient(#fff 0 0) content-box,
+            linear-gradient(#fff 0 0);
+        mask-composite: exclude;
+        pointer-events: none;
+    }
 }

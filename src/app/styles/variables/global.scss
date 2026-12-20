@@ -1,17 +1,17 @@
 @font-face {
     font-family: Roboto;
-    src: url("app/styles/fonts/Roboto-Regular.ttf") format("woff2");
+    src: url("app/styles/fonts/Roboto-Regular.ttf") format("truetype");
     font-weight: 400;
 }
 
 @font-face {
     font-family: Roboto;
-    src: url("app/styles/fonts/Roboto-Medium.ttf") format("woff2");
+    src: url("app/styles/fonts/Roboto-Medium.ttf") format("truetype");
     font-weight: 500;
 }
 
 :root {
-    --font-family-main: "Roboto", serif;
+    --font-family-main: "Roboto", sans-serif;
 
     // S
     --font-size-s: 12px;
